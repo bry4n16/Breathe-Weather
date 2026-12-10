@@ -409,10 +409,7 @@ async function loadForecast() {
     renderCharts(rows);
   } catch (error) {
     console.error("Could not load the forecast:", error);
-    showError(
-      "We couldn't load the weather and air quality forecast. Check your internet connection and try refreshing. " +
-        (error instanceof Error ? error.message : "Please try again.")
-    );
+    showError("We couldn't load the weather and air quality forecast. Check your internet connection and try refreshing.");
   } finally {
     setLoading(false);
   }
