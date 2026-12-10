@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Check the weather forecast and air quality for Manila, Cebu, and Davao."
+    />
+    <meta name="theme-color" content="#f4f8fb" />
+    <title>Breathe &amp; Weather | Weather and Air Quality</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Breathe & Weather home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 5.5C15.8 12 10 17.6 10 24a10 10 0 0 0 20 0c0-6.4-5.8-12-10-18.5Z" fill="currentColor" />
+              <path d="M14.8 25.2c.4 3.1 2.4 4.9 5.2 5.2" stroke="white" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">breathe<span>&amp;</span>weather</span>
+        </a>
+        <div class="topbar-note">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Forecasts for the Philippines</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY OUTDOOR CHECK</p>
+            <h1 id="page-title">Step outside<br />with <span>confidence.</span></h1>
+            <p class="hero-description">
+              Weather and air quality, together in one place. Make a more informed plan for your day outdoors.
+            </p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun-halo"></div>
+            <div class="sun"></div>
+            <div class="cloud cloud-back"></div>
+            <div class="cloud cloud-front"></div>
+            <div class="hero-art-caption">A little clarity<br />for the day ahead</div>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-labelledby="dashboard-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR LOCAL FORECAST</p>
+              <h2 id="dashboard-title">Weather &amp; air quality</h2>
+            </div>
+            <div class="controls">
+              <label class="location-control">
+                <span class="sr-only">Choose a city</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <select id="location-select" aria-label="Choose a city">
+                  <option value="manila">Manila</option>
+                  <option value="cebu">Cebu</option>
+                  <option value="davao">Davao</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m7 10 5 5 5-5" />
+                </svg>
+              </label>
+              <button class="refresh-button" id="refresh-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 7v5h-5M4 17v-5h5" />
+                  <path d="M6.1 9a7 7 0 0 1 11.6-2L20 12M4 12l2.3 5a7 7 0 0 0 11.6-2" />
+                </svg>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <p class="location-meta" id="location-meta">Manila, Philippines <span>•</span> Forecast for today</p>
+            <p class="updated-at" id="updated-at"></p>
+          </div>
+
+          <div class="error-message" id="error-message" role="alert" hidden>
+            <span class="error-icon" aria-hidden="true">!</span>
+            <span id="error-text"></span>
+          </div>
+
+          <div class="loading-state" id="loading-state" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Gathering the latest forecast…</span>
+          </div>
+
+          <section class="summary-grid" aria-label="Weather and air quality summary">
+            <article class="summary-card conditions-card">
+              <div class="card-topline">
+                <span class="card-label">OUTDOOR SNAPSHOT</span>
+                <span class="icon-badge weather-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <circle cx="16" cy="16" r="5" />
+                    <path d="M16 3v3m0 20v3M3 16h3m20 0h3M6.8 6.8l2.1 2.1m14.2 14.2 2.1 2.1m0-18.4-2.1 2.1M8.9 23.1l-2.1 2.1" />
+                  </svg>
+                </span>
+              </div>
+              <p class="snapshot-caption">Forecast near the current hour</p>
+              <div class="temperature-line">
+                <span class="big-value" id="temperature-value">—</span>
+                <span class="value-unit">°C</span>
+              </div>
+              <p class="condition-note" id="condition-note">Temperature forecast</p>
+              <div class="card-divider"></div>
+              <div class="mini-stats">
+                <div>
+                  <span class="mini-stat-label">RAIN CHANCE</span>
+                  <strong id="rain-value">—<small>%</small></strong>
+                </div>
+                <div>
+                  <span class="mini-stat-label">WIND SPEED</span>
+                  <strong id="wind-value">—<small> km/h</small></strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="summary-card aqi-card">
+              <div class="card-topline">
+                <span class="card-label">AIR QUALITY INDEX</span>
+                <span class="icon-badge aqi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="M5 11h13.5a3.5 3.5 0 1 0-3.4-4.3M3 16h20a3 3 0 1 1-2.9 3.8M7 21h8a3.5 3.5 0 1 1-3.4 4.3" />
+                  </svg>
+                </span>
+              </div>
+              <p class="snapshot-caption">US AQI · forecast near current hour</p>
+              <div class="temperature-line">
+                <span class="big-value" id="aqi-value">—</span>
+              </div>
+              <p class="condition-note" id="aqi-category">Air quality forecast</p>
+              <div class="aqi-scale" aria-label="US AQI scale from good to hazardous">
+                <span class="scale-segment good"></span>
+                <span class="scale-segment moderate"></span>
+                <span class="scale-segment sensitive"></span>
+                <span class="scale-segment unhealthy"></span>
+                <span class="scale-segment very-unhealthy"></span>
+                <span class="scale-segment hazardous"></span>
+              </div>
+              <div class="scale-labels"><span>Good</span><span>Hazardous</span></div>
+            </article>
+
+            <article class="summary-card pm-card">
+              <div class="card-topline">
+                <span class="card-label">FINE PARTICLES</span>
+                <span class="icon-badge pm-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <circle cx="11" cy="11" r="2" />
+                    <circle cx="21" cy="9" r="1.5" />
+                    <circle cx="20" cy="20" r="2.5" />
+                    <circle cx="9" cy="22" r="1.5" />
+                    <circle cx="15" cy="16" r="1" />
+                    <path d="M5 27 26 6" />
+                  </svg>
+                </span>
+              </div>
+              <p class="snapshot-caption">PM2.5 · forecast near current hour</p>
+              <div class="temperature-line">
+                <span class="big-value" id="pm25-value">—</span>
+                <span class="value-unit small-unit">µg/m³</span>
+              </div>
+              <p class="condition-note">Fine particulate matter</p>
+              <div class="card-divider"></div>
+              <p class="pm-description">Tiny airborne particles that can affect the lungs.</p>
+            </article>
+          </section>
+
+          <div class="forecast-note">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M10 9v5m0-8h.01" />
+            </svg>
+            <span>These are hourly forecasts, not on-the-ground measurements. Conditions can change.</span>
+          </div>
+
+          <section class="charts-grid" aria-label="Hourly forecast charts">
+            <article class="chart-card temperature-chart-card">
+              <div class="chart-heading">
+                <div>
+                  <p class="chart-kicker">THE DAY, BY THE HOUR</p>
+                  <h3>Hourly Temperature Forecast</h3>
+                </div>
+                <span class="chart-unit-pill">°C</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="temperature-chart" role="img" aria-label="Hourly temperature forecast line chart"></canvas>
+              </div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-heading">
+                <div>
+                  <p class="chart-kicker">PLAN AROUND THE ELEMENTS</p>
+                  <h3>Rain Probability and Wind Speed</h3>
+                </div>
+              </div>
+              <div class="chart-legend" aria-label="Chart legend">
+                <span><i class="legend-dot rain-dot"></i>Rain probability (%)</span>
+                <span><i class="legend-dot wind-dot"></i>Wind speed (km/h)</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="weather-chart" role="img" aria-label="Rain probability and wind speed bar chart"></canvas>
+              </div>
+            </article>
+
+            <article class="chart-card air-chart-card">
+              <div class="chart-heading">
+                <div>
+                  <p class="chart-kicker">WHAT'S IN THE AIR</p>
+                  <h3>Hourly Air Quality Trends</h3>
+                </div>
+              </div>
+              <div class="chart-legend" aria-label="Chart legend">
+                <span><i class="legend-dot aqi-dot"></i>US AQI</span>
+                <span><i class="legend-dot pm-dot"></i>PM2.5 (µg/m³)</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="air-chart" role="img" aria-label="Hourly AQI and PM2.5 line chart"></canvas>
+              </div>
+            </article>
+          </section>
+          <p class="data-credit">Weather and air quality forecasts provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Breathe &amp; Weather</span>
+        <span>Make room for a breath of fresh air.</span>
+      </footer>
+    </div>
+  </body>
+</html>
