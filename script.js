@@ -56,6 +56,13 @@ function parseForecastTimestamp(timestamp) {
   return new Date(`${timestamp}${MANILA_UTC_OFFSET}`);
 }
 
+function isValidForecastTimestamp(timestamp) {
+  return (
+    typeof timestamp === "string" &&
+    Number.isFinite(parseForecastTimestamp(timestamp).getTime())
+  );
+}
+
 function getAqiDescription(value) {
   if (!isNumber(value)) return "Air quality forecast unavailable";
   if (value <= 50) return "Good";
@@ -154,6 +161,8 @@ function transformHourlyData(weatherData, airData) {
   const airIndexByTime = new Map(air.time.map((time, index) => [time, index]));
   const rows = weather.time
     .map((time, index) => {
+      if (!isValidForecastTimestamp(time)) return null;
+
       const airIndex = airIndexByTime.get(time);
       if (airIndex === undefined) return null;
 

@@ -29,7 +29,7 @@ Each chart has readable local-time labels, units, responsive sizing, and tooltip
 
 ## Data transformation
 
-`script.js` requests both APIs concurrently with `Promise.all()` and `async`/`await`. It matches their hourly arrays by the exact timestamp so values from different hours are not accidentally combined. Timestamps are displayed as readable Manila-time hour labels. Missing numeric values are represented as chart gaps or `—` in the summary instead of being replaced with made-up readings. The summary uses the forecast hour nearest the current time; it is a forecast, not a live sensor observation.
+`script.js` requests both APIs concurrently with `Promise.all()` and `async`/`await`. It matches their hourly arrays by the exact timestamp so values from different hours are not accidentally combined. Timestamps are displayed as readable Manila-time hour labels; rows with missing or invalid timestamps are skipped. Missing numeric values are represented as chart gaps or `—` in the summary instead of being replaced with made-up readings. The summary uses the forecast hour nearest the current time; it is a forecast, not a live sensor observation.
 
 ## Interactivity and error handling
 
