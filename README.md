@@ -71,13 +71,13 @@ git init
 git add index.html style.css script.js README.md
 git commit -m "Build Breathe & Weather dashboard"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+git remote add origin https://github.com/bry4n16/Breathe-Weather.git
 git push -u origin main
 ```
 
 Replace the example remote with your own repository URL.
 
-**GitHub repository:** `https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`
+**GitHub repository:** `https://github.com/bry4n16/Breathe-Weather.git`
 
 ## Deploy to Vercel
 
@@ -88,6 +88,6 @@ Replace the example remote with your own repository URL.
 5. Choose **Deploy**. When deployment finishes, open the Vercel URL and repeat the desktop, mobile, and Network-tab checks.
 6. Every push to the connected branch can trigger a new deployment.
 
-**Vercel live application:** `https://YOUR-PROJECT.vercel.app`
+**Vercel live application:** `https://breatheweather.vercel.app`
 
 There are no secrets or API keys to configure or expose. Keep the GitHub and Vercel placeholders above updated with your own links after you create and deploy those resources; this project has not been deployed automatically.
